@@ -1,0 +1,20 @@
+# Evaluation metric and normalization settings.
+evaluation:
+  batch_size: 1                        # Evaluation batch size for A-model decoding.
+  metrics:
+    - exact_match                      # Exact string match.
+    - vqa_soft_accuracy                # VQA-style soft accuracy.
+    - anls                             # Average normalized Levenshtein similarity.
+    - rouge_l                          # ROUGE-L F1 score.
+    - bleu                             # BLEU-1 and BLEU-4.
+    - bert_score                       # Multilingual BERTScore.
+    - ocr_grounding_accuracy           # OCR token grounding analysis.
+  anls_threshold: 0.5                 # Threshold for ANLS correctness decisions.
+  bert_score_model: "xlm-roberta-large"  # Model used for BERTScore.
+  bert_score_lang: "vi"              # Language code for BERTScore.
+  bert_score_device: "cpu"           # Keep BERTScore on CPU to avoid GPU memory collisions.
+  compute_bert_score: true            # Set false for fast debug runs.
+  normalize_unicode: true             # Apply Unicode normalization in answer normalization.
+  normalize_punctuation: true         # Strip punctuation at boundaries.
+  lowercase: true                     # Lowercase answers before scoring.
+  remove_diacritics: false            # Keep Vietnamese diacritics.

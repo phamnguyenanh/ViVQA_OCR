@@ -1,0 +1,9 @@
+﻿# Model B1 configuration: Qwen2-VL zero-shot evaluation.
+model:
+  name: "model_b1"                          # Canonical model identifier.
+  model_name_or_path: "Qwen/Qwen2-VL-2B-Instruct"  # HF checkpoint for zero-shot inference.
+  torch_dtype: "float16"                    # Inference precision.
+  device_map: "auto"                        # Automatic placement across available devices.
+  prompt_style: "ocr_aware_vi"              # Vietnamese OCR-aware prompt template key.
+  max_new_tokens: 64                          # Maximum generated tokens for answer.
+  do_sample: false                            # Deterministic decoding for zero-shot benchmark.

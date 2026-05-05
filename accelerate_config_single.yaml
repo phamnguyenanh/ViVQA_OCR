@@ -1,0 +1,13 @@
+﻿compute_environment: LOCAL_MACHINE
+distributed_type: "NO"
+num_processes: 1
+mixed_precision: fp16
+gradient_accumulation_steps: 4
+machine_rank: 0
+num_machines: 1
+main_process_ip: null
+main_process_port: null
+rdzv_backend: static
+same_network: true
+downcast_bf16: "no"
+use_cpu: false

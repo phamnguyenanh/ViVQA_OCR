@@ -1,0 +1,29 @@
+﻿# Model A2 configuration: ConvNeXt + PhoBERT + MCAN + Transformer decoder.
+model:
+  name: "model_a2"                  # Canonical model identifier.
+  visual_encoder:
+    backbone: "convnext_tiny"       # timm backbone name.
+    pretrained: true                 # Use ImageNet pretrained weights.
+    feature_dim: 768                 # Raw ConvNeXt feature dimension.
+    spatial_features: true           # Return spatial map features.
+  text_encoder:
+    model_name: "vinai/phobert-base"  # PhoBERT checkpoint.
+    hidden_size: 768                 # PhoBERT hidden dimension.
+    max_question_len: 64             # Max question token length.
+  mcan:
+    num_layers: 4                    # Number of MCA layers.
+    num_heads: 8                     # Number of attention heads.
+    hidden_size: 512                 # Shared fusion hidden size.
+    dropout: 0.1                     # Attention dropout.
+  ocr:
+    max_ocr_tokens: 20               # OCR tokens per sample.
+    ocr_feature_dim: 512             # OCR embedding dimension.
+  decoder:
+    type: "transformer"             # Decoder architecture type.
+    num_layers: 2                    # Number of decoder layers.
+    num_heads: 8                     # Number of decoder attention heads.
+    hidden_size: 512                 # Decoder hidden size.
+    dropout: 0.1                     # Decoder dropout.
+    max_answer_len: 20               # Maximum generated answer length.
+  copy_mechanism:
+    enabled: true                    # Enable OCR copy mechanism.

@@ -1,0 +1,36 @@
+# Training configuration for Direction A models.
+training:
+  seed: 42                             # Global random seed.
+  batch_size: 4                        # Per-device mini-batch size tuned for Kaggle T4.
+  gradient_accumulation_steps: 8       # Steps for gradient accumulation (effective batch=32).
+  num_epochs: 10                       # Maximum number of epochs for 12-hour Kaggle budget.
+  warmup_epochs: 1                     # Epochs with frozen backbones.
+  num_workers: 2                       # DataLoader workers.
+  learning_rates:
+    visual_encoder: 1.0e-5             # LR for ConvNeXt once unfrozen.
+    text_encoder: 5.0e-6               # LR for PhoBERT once unfrozen.
+    decoder_fusion: 1.0e-4             # LR for decoder, fusion, and OCR heads.
+  optimizer: "adamw"                  # Optimizer type.
+  weight_decay: 0.01                   # AdamW weight decay.
+  scheduler: "cosine"                 # Learning-rate scheduler.
+  warmup_ratio: 0.1                    # Scheduler warmup fraction.
+  mixed_precision: "fp16"             # Accelerate mixed precision mode.
+  label_smoothing: 0.05                # Cross entropy label smoothing.
+  scheduled_sampling:
+    enabled: true                      # Enable scheduled sampling after warmup.
+    initial_ratio: 1.0                 # Initial teacher forcing ratio.
+    final_ratio: 0.5                   # Final teacher forcing ratio.
+    decay_strategy: "linear"          # Decay strategy.
+    decay_over_epochs: 10              # Number of epochs over which to decay.
+    update_frequency: "epoch"         # Update frequency for ratio.
+  max_grad_norm: 1.0                   # Gradient clipping norm.
+  save_every_n_epochs: 1               # Checkpoint interval.
+  eval_every_n_epochs: 1               # Evaluation interval.
+  resume_from_checkpoint: null         # Path to checkpoint for resume.
+  early_stopping:
+    enabled: true                      # Enable early stopping.
+    monitor: "anls"                   # Monitored validation metric.
+    mode: "max"                       # Maximize monitored metric.
+    patience: 3                        # Allowed non-improving evaluations.
+    min_delta: 0.001                   # Minimum improvement threshold.
+    restore_best_weights: true         # Restore best model at stop.

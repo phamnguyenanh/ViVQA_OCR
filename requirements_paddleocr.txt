@@ -1,0 +1,44 @@
+# Install AFTER requirements.txt
+# Kaggle GPU order (T4, CUDA 12.x):
+#
+# CRITICAL: PaddlePaddle GPU shares nvidia-nccl-cu12 with PyTorch.
+# Installing paddlepaddle-gpu WILL OVERWRITE PyTorch's NCCL and break torch.
+# Use PaddlePaddle CPU instead — OCR is fast enough on CPU.
+#
+# PaddleOCR 3.x depends on paddlex which requires langchain-text-splitters.
+# Install it explicitly to avoid ModuleNotFoundError.
+#
+# IMPORTANT: PaddlePaddle 3.3.0 has a known oneDNN/MKLDNN bug on CPU that
+# crashes PaddleOCR.predict() with NotImplementedError. The codebase already
+# uses enable_mkldnn=False in all PaddleOCR() constructors to work around this.
+# Do NOT remove that parameter.
+#
+# Step 1: Install PaddlePaddle CPU
+#   !pip install paddlepaddle==3.3.0
+#
+# Step 2: Install PaddleOCR (and its paddlex dependency)
+#   !pip install langchain-text-splitters
+#   !pip install paddleocr
+#
+# Step 3: Install VietOCR
+#   !pip install vietocr==0.3.13
+#
+# Step 4: Verify
+#   !python -c "import paddle; print('PaddlePaddle:', paddle.__version__)"
+#   !python -c "from paddleocr import PaddleOCR; print('PaddleOCR: OK')"
+#   !python -c "from vietocr.tool.predictor import Predictor; print('VietOCR: OK')"
+#   !python -c "import torch; print('PyTorch:', torch.__version__, 'CUDA:', torch.cuda.is_available())"
+#
+# Notes:
+# - PaddleOCR runs detection on CPU; VietOCR recognition runs on GPU via PyTorch.
+# - VietOCR 0.3.13 requires Pillow>=10.2.0 (already in requirements.txt).
+# - No kernel restart needed with CPU PaddlePaddle.
+#
+# Advanced: If you MUST use PaddlePaddle GPU, you need to fix NCCL after:
+#   !pip install paddlepaddle-gpu==3.3.0 -i https://www.paddlepaddle.org.cn/packages/stable/cu126/
+#   !pip install --force-reinstall nvidia-nccl-cu12
+#   # Then restart kernel
+#
+# Local CPU fallback:
+# - Same as above: pip install paddlepaddle==3.3.0
+

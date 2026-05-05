@@ -1,0 +1,28 @@
+# Model B2 configuration: Qwen2-VL with QLoRA fine-tuning.
+model:
+  name: "model_b2"                          # Canonical model identifier.
+  model_name_or_path: "Qwen/Qwen2-VL-2B-Instruct"  # HF checkpoint for fine-tuning.
+  adapter_output_dir: "checkpoints/model_b2"       # Default adapter save directory.
+  torch_dtype: "float16"                    # Computation precision for T4.
+  use_flash_attention: false                  # Disable by default for broader compatibility.
+  max_new_tokens: 64                          # Default max tokens during generation.
+  do_sample: false                            # Greedy decoding by default for reproducibility.
+  quantization:
+    load_in_4bit: true                        # Enable 4-bit quantization.
+    bnb_4bit_quant_type: "nf4"              # NF4 quantization type.
+    bnb_4bit_compute_dtype: "float16"       # Compute dtype for quantized ops.
+    bnb_4bit_use_double_quant: true           # Enable double quantization.
+  lora:
+    r: 16                                     # LoRA rank.
+    lora_alpha: 32                            # LoRA scaling alpha.
+    lora_dropout: 0.05                        # LoRA dropout.
+    target_modules:                           # Projection layers adapted by LoRA.
+      - "q_proj"
+      - "v_proj"
+      - "k_proj"
+      - "o_proj"
+      - "gate_proj"
+      - "up_proj"
+      - "down_proj"
+    task_type: "CAUSAL_LM"                  # PEFT task type.
+  gradient_checkpointing: true                # Reduce VRAM footprint during QLoRA.

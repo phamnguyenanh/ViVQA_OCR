@@ -1,0 +1,33 @@
+# Training configuration for Direction B models.
+training:
+  seed: 42                             # Global random seed.
+  batch_size: 1                        # Per-device mini-batch size for Qwen2-VL on T4.
+  gradient_accumulation_steps: 16      # Effective batch size 16 with low VRAM footprint.
+  num_epochs: 3                        # Maximum number of epochs within Kaggle time budget.
+  learning_rate: 1.0e-4                # QLoRA learning rate (stable with larger accumulation).
+  weight_decay: 0.01                   # AdamW weight decay for regularization.
+  scheduler: "cosine"                 # Learning-rate scheduler.
+  warmup_ratio: 0.05                   # Scheduler warmup fraction.
+  mixed_precision: "fp16"             # Accelerate mixed precision mode.
+  max_grad_norm: 1.0                   # Gradient clipping norm.
+  max_seq_len: 768                     # Safer sequence length for T4 VRAM.
+  num_workers: 0                       # DataLoader workers (0 avoids PIL memory leaks).
+  eval_subset_size: 128                # Validation subset size per epoch.
+  save_every_n_epochs: 1               # Checkpoint interval.
+  eval_every_n_epochs: 1               # Evaluation interval.
+  resume_from_checkpoint: null         # Path to checkpoint for resume.
+  early_stopping:
+    enabled: true                      # Enable early stopping.
+    monitor: "anls"                   # Monitored validation metric.
+    mode: "max"                       # Maximize monitored metric.
+    patience: 2                        # Allowed non-improving evaluations.
+    min_delta: 0.001                   # Minimum improvement threshold.
+    restore_best_weights: true         # Restore best model at stop.
+  dpo:
+    beta: 0.1                          # DPO beta.
+    num_train_epochs: 1                # DPO epochs for Kaggle 12h budget.
+    max_prompt_length: 192             # Prompt cutoff for preference tuning.
+    max_length: 384                    # Sequence cutoff for preference tuning.
+    logging_steps: 10                  # Logging frequency.
+    save_steps: 100                    # Save frequency.
+    save_total_limit: 2                # Number of saved checkpoints.

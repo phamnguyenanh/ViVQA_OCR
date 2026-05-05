@@ -1,0 +1,8 @@
+﻿# Inference decoding configuration.
+inference:
+  beam_size: 3                         # Beam width for beam search decoding.
+  max_answer_len: 20                   # Maximum generated answer token length.
+  length_penalty: 0.7                  # Length penalty for beam score normalization.
+  temperature: 1.0                     # Sampling temperature.
+  top_k: 0                             # Top-k filtering (0 disables top-k).
+  top_p: 1.0                           # Top-p nucleus sampling threshold.

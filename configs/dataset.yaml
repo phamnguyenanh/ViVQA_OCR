@@ -1,0 +1,12 @@
+﻿# Dataset configuration for Vietnamese OCR-VQA.
+dataset:
+  root_dir: "dataset"                # Root directory containing split JSON files and images.
+  images_dir: "dataset/images"       # Directory containing raw image files.
+  train_json: "dataset/train.json"   # Predefined training split JSON.
+  dev_json: "dataset/dev.json"       # Predefined validation split JSON.
+  test_json: "dataset/test.json"     # Predefined test split JSON.
+  ocr_cache_dir: "data/ocr_cache"    # Directory containing precomputed OCR JSONL cache files.
+  processed_dir: "data/processed"    # Optional directory for processed feature caches.
+  train_sample_limit: null            # Integer for quick debugging, null for full train split.
+  val_sample_limit: null              # Integer for quick debugging, null for full validation split.
+  test_sample_limit: null             # Integer for quick debugging, null for full test split.

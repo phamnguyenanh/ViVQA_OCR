@@ -1,0 +1,10 @@
+﻿# Visualization outputs and switches.
+visualization:
+  output_dir: "visualizations"        # Root directory for generated figures.
+  ocr_overlay: true                    # Generate OCR overlay images.
+  attention_heatmap: true              # Generate attention heatmaps.
+  failure_gallery:
+    enabled: true                      # Enable failure gallery generation.
+    num_samples: 20                    # Number of worst samples to visualize.
+  latency_chart: true                  # Generate latency comparison chart.
+  score_distribution: true             # Generate ANLS score histograms.

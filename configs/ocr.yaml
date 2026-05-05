@@ -1,0 +1,17 @@
+# OCR precomputation and cache settings.
+ocr:
+  detector: "paddleocr"                       # OCR detector backend.
+  recognizer: "vietocr"                       # OCR recognizer backend.
+  paddleocr_version: "latest"                 # PaddleOCR version (3.x series, Apr 2026+).
+  paddlepaddle_version: "3.3.0"              # PaddlePaddle CPU build for Kaggle (avoid NCCL conflicts with PyTorch).
+  vietocr_version: "0.3.13"                  # VietOCR version (requires Pillow>=10.2.0).
+  vietocr_model: "vgg_transformer"            # VietOCR model preset name.
+  lang: "vi"                                   # OCR language.
+  confidence_threshold: 0.55                   # Minimum token confidence to keep.
+  max_ocr_tokens: 12                           # Top-k OCR tokens retained per image.
+  sort_strategy: "line_aware"                 # OCR token sorting strategy.
+  bbox_encoding: "normalized"                 # Bounding box format saved in cache.
+  cache_format: "jsonl"                       # OCR cache file format.
+  cache_file_train: "data/ocr_cache/train_ocr.jsonl"  # Train split OCR cache file.
+  cache_file_dev: "data/ocr_cache/dev_ocr.jsonl"      # Validation split OCR cache file.
+  cache_file_test: "data/ocr_cache/test_ocr.jsonl"    # Test split OCR cache file.
